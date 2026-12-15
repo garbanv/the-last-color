@@ -2,7 +2,7 @@
 
 ## Milestone 00 · Inspection and documentation
 
-Source, installed dependencies and build pipeline inspected. The [technical baseline](TECHNICAL_DESIGN.md) records the failed build and independent diagnostics. Existing code remains unchanged. Confirm the intended Git checkout before production edits.
+Source, installed dependencies and build pipeline inspected. The [technical baseline](TECHNICAL_DESIGN.md) records the failed build and independent diagnostics. The working copy is now under Git on `main`; see the [re-verification record](TECHNICAL_DESIGN.md). No gameplay code or canon was changed in this baseline pass.
 
 ## Milestone 01 · Playable forest prototype
 

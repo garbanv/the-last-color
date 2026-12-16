@@ -70,10 +70,12 @@ function drawBoy(c: Brush, state: Pose, phase: number, impact = 0) {
   const pace = boyCycles[state]
   const stance = run ? 0.26 : 0.53
   const compression = Math.cos(2 * t - 2 * Math.PI * stance)
+  const crouchAngle = 0.8
+  const lowBob = low ? (pace ? 2.5 * Math.abs(Math.sin(t)) : Math.sin(t) * 1.5) : 0
   const rise =
     impact ||
     (low
-      ? 108
+      ? 0
       : pace
         ? run
           ? 6 + compression * 9
@@ -81,7 +83,7 @@ function drawBoy(c: Brush, state: Pose, phase: number, impact = 0) {
         : Math.sin(t) * 2)
   c.translate(40, 2)
   c.scale(0.175, 0.175)
-  const hipY = low ? 226 : 186 + rise
+  const hipY = low ? 232 - lowBob : 186 + rise
   for (const side of [-1, 1]) {
     const foot = step(phase + (side === 1 ? 0 : 0.5), pace / 0.175, stance)
     const hipX = side * (pace || airborne ? 2 : 14)
@@ -126,14 +128,27 @@ function drawBoy(c: Brush, state: Pose, phase: number, impact = 0) {
     shape(c, "M-9 -10 H8 L8 0 Q23 1 22 9 L21 14 H-9Z")
     c.restore()
   }
-  c.translate(0, rise)
-  if (low) c.scale(1, 0.63)
-  const lean = low ? 32 : run ? 20 : pace ? 8 : 0
+  // A crouch folds at the hips and knees. Keep the artist's head and torso
+  // proportions intact instead of compressing them vertically.
+  if (low) {
+    c.translate(0, hipY + 4)
+    c.rotate(crouchAngle)
+    c.translate(0, -196)
+  } else c.translate(0, rise)
+  const lean = low ? 0 : run ? 20 : pace ? 8 : 0
   c.translate(lean, 104)
   // Wind travels along the hem while the collar stays fixed.
   c.save()
-  c.rotate((run ? 0.35 : airborne ? 0.42 : pace ? 0.2 : 0) + Math.sin(t) * 0.05)
-  c.scale(low ? 0.84 : 0.98, 1)
+  if (low) {
+    // Cancel the torso lean at the collar so the cloak still falls behind
+    // the crouched shoulders instead of rotating up like a wing.
+    c.translate(8, 3)
+    c.rotate(-crouchAngle + (pace ? 0.46 : 0.44) + Math.sin(t) * 0.035)
+    c.translate(-8, -3)
+  } else {
+    c.rotate((run ? 0.35 : airborne ? 0.42 : pace ? 0.2 : 0) + Math.sin(t) * 0.05)
+  }
+  c.scale(low ? 0.88 : 0.98, 1)
   const flutter = Math.cos(t) * 8
   const cape =
     new Path2D(`M8 3 C-32 -11 -46 32 -94 39 S-144 ${36 + flutter} -179 ${65 + flutter}
@@ -154,7 +169,7 @@ function drawBoy(c: Brush, state: Pose, phase: number, impact = 0) {
   c.restore()
 
   c.translate(0, -104)
-  c.transform(1, 0, -lean / 104, 1, lean, 0)
+  if (!low) c.transform(1, 0, -lean / 104, 1, lean, 0)
   shape(
     c,
     "M-10 88 H10 L13 111 L23 119 L27 147 L22 146 L25 196 L-25 196 L-22 146 L-30 151 L-25 119 L-11 110Z",
@@ -179,6 +194,13 @@ function drawBoy(c: Brush, state: Pose, phase: number, impact = 0) {
     "#421b29",
   )
   shape(c, "M-21 110 L-4 108 L6 113 L-11 117Z", "#190e14")
+  c.save()
+  if (low) {
+    // Let the boy look ahead while his torso stays folded under cover.
+    c.translate(0, 104)
+    c.rotate(-0.22)
+    c.translate(0, -104)
+  }
   c.translate(run ? 8 : 0, 0)
   shape(
     c,
@@ -199,6 +221,7 @@ function drawBoy(c: Brush, state: Pose, phase: number, impact = 0) {
     c.ellipse(x, x === 5 ? 64 : 60, 4.7, 5.3, -0.15, 0, Math.PI * 2)
     c.fill()
   }
+  c.restore()
 }
 
 export function createBoy(scene: Phaser.Scene) {

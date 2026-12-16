@@ -1,5 +1,6 @@
 import Phaser from "phaser"
 import { paint, Dog } from "./Cast"
+import { Pushable } from "./Pushable"
 import { Soundscape } from "./Soundscape"
 
 type Scene = Phaser.Scene
@@ -135,7 +136,7 @@ class Gate {
 }
 
 export class Puzzles {
-  private block: Phaser.Physics.Arcade.Image
+  private block: Pushable
   private first: Gate
   private second: Gate
   private lights: Phaser.GameObjects.Graphics
@@ -162,9 +163,22 @@ export class Puzzles {
       c.lineWidth = 2
       c.stroke(new Path2D("M75 25 l6 6 -6 6 M82 25 l6 6 -6 6"))
     })
-    this.block = scene.physics.add.staticImage(2220, 449, "slider")
-    scene.physics.add.collider(boy, this.block)
-    scene.physics.add.collider(dog, this.block)
+    this.block = new Pushable(scene, 2220, 449, "slider", {
+      onMove: (actor, _moved, ms, pulling) => {
+        if (!pulling) {
+          actor.setTexture(
+            "boy_push_" + (Math.floor(this.block.image.x / 2) % 16),
+          )
+        }
+        this.scrape -= ms
+        if (this.scrape <= 0) {
+          this.sound.slide()
+          this.scrape = 270
+        }
+      },
+    })
+    scene.physics.add.collider(boy, this.block.image)
+    scene.physics.add.collider(dog, this.block.image)
     paint(scene, "shelf", 150, 34, (c) => stone(c, 150, 34))
     const platform = scene.physics.add.staticImage(shelf, 363, "shelf")
     scene.physics.add.collider(boy, platform)
@@ -218,7 +232,7 @@ export class Puzzles {
 
   restore() {
     this.raised = this.paired = this.arrived = true
-    this.block.disableBody(true, true)
+    this.block.disable()
     this.first.open(true)
     this.second.open(true)
   }
@@ -231,30 +245,12 @@ export class Puzzles {
     follow: boolean,
   ) {
     const { block, boy, dog } = this
+    const stone = block.image
     const body = boy.body as Phaser.Physics.Arcade.Body
     this.lights.clear()
     if (!this.raised) {
-      // Slide only from ground level. Fixed stops keep the step recoverable.
-      const gap =
-        direction > 0
-          ? block.body!.left - body.right
-          : body.left - block.body!.right
-      if (direction && ground && boy.y > 450 && gap >= -1 && gap < 5) {
-        const x = Phaser.Math.Clamp(
-          block.x + direction * Math.min(ms, 34) * 0.074,
-          2210,
-          2456,
-        )
-        if (block.x !== x) {
-          block.setX(x).refreshBody()
-          boy.setTexture("boy_push_" + (Math.floor(x / 2) % 16))
-          this.scrape -= ms
-          if (this.scrape <= 0) {
-            this.sound.slide()
-            this.scrape = 270
-          }
-        }
-      }
+      // Ground-level contact pushes the stone either way until a solid body stops it.
+      if (ground) block.push(boy, direction, ms, low)
       if (
         ground &&
         Math.abs(body.bottom - 346) < 2 &&
@@ -263,11 +259,11 @@ export class Puzzles {
         this.raised = true
         this.first.open()
         this.scene.tweens.add({
-          targets: block,
+          targets: stone,
           y: 518,
           duration: 700,
-          onUpdate: () => block.refreshBody(),
-          onComplete: () => block.disableBody(true, true),
+          onUpdate: () => block.refresh(),
+          onComplete: () => block.disable(),
         })
       }
     }
@@ -284,8 +280,8 @@ export class Puzzles {
     }
     this.plate(invitation, 480, this.paired || calling, this.second)
     this.plate(paw, 480, this.paired || pawDown, this.second)
-    if (!this.raised && (boy.x > block.x - 95 || dog.x > block.x - 85)) {
-      dog.station(block.x - 130, boy.x, ms, false)
+    if (!this.raised && (boy.x > stone.x - 95 || dog.x > stone.x - 85)) {
+      dog.station(stone.x - 130, boy.x, ms, false)
     } else if (calling) {
       dog.station(paw, boy.x, ms, true)
     } else if (follow) dog.follow(boy, ms)

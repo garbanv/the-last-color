@@ -13,6 +13,7 @@ The first production target is a polished **15–20 minute playable demo**. Its 
 | Move | Left/right or A/D | Accelerate, turn and transition from walking to running |
 | Jump | Up, W or Space | Press while grounded |
 | Crouch | Down or S | Reduce height and speed, stay low until clear |
+| Grip and pull | Down or S beside the marked stone, then walk away | Drag the stone along until it meets another solid element |
 
 Press R to restart. In the default route the dog follows automatically. Jump onto the log or hold crouch to pass beneath it. The route ends at a world boundary and can be traversed in either direction.
 
@@ -41,7 +42,7 @@ The clearing beyond the stream tests two ideas using only movement, jumping and 
 
 ### Playtest solutions
 
-1. **The suspended platform.** Walk into the marked stone to push it along the track. Use it as a step and jump again to reach the high diamond plate. The stone sinks so the dog can follow.
+1. **The suspended platform.** Walk into the marked stone to push it along the track; it stops only when it meets another solid element. Hold S or Down while touching it and walk away to drag it back into position. Use it as a step and jump again to reach the high diamond plate. The stone sinks so the dog can follow.
 2. **The paired plates.** Stop on the crouching figure’s plate and hold S or Down. The dog runs to the paw mark and bows. Hold until the second gate rises. Releasing early permits another attempt.
 
 The gates stay open until restart. A brief glow rises when both friends enter the final clearing. Observe whether a first-time player understands the symbols and connects the second puzzle to the earlier play bow without coaching.

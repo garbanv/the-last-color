@@ -114,3 +114,9 @@ Re-ran the legacy routes after the pull-pose and stone-layering change, using th
 - `?encounters`: start at trail x 3,780 with one dog, both gates open at y 190 and the puzzle stone restored/sunk; crouch/stand and jump; ground parasite contact fails the attempt and pauses physics, retry restarts at x 3,780 with open gates and one dog; a jump clears the ground parasite, and crouching passes under the dropped hanging bat (bat y 379); standing under the bat fails the attempt and retry restarts at clearing x 4,550 with open gates and one dog; R resets to x 3,780 with gates open and three more R restarts stay healthy.
 
 `npm run build` passed with the existing large-chunk warning. Neither legacy route creates a `Pushable`; the stone exists only on the companion world and is restored sunk on `?encounters`.
+
+## Creative lead playtest · 2026-12-17
+
+The creative lead played `?puzzles` and `?encounters` in the in-app browser after the pull-pose change and reported every checklist item fine: the stone stops at the gate, crouch-grip pulling reads clearly with the boy facing his walking direction and both arms trailing back, the stone can be recovered and used to reach the diamond shelf; the ground parasite's warning and lunge are readable and jumpable, crouching under the dropped bat reads as the solution, retry checkpoints feel fair, and dog behavior and audio raised no concerns. Neither tab logged console errors.
+
+This was a creative-lead acceptance pass, not an uncoached first-time player study. First-time interpretation and target-hardware/audio checks remain open in the roadmap.

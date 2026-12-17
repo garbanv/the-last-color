@@ -42,8 +42,8 @@ This is an atmospheric pass on the existing short route. Review motion, audio mi
 
 ## Milestone 03 · Environmental puzzles
 
-Playable for review after the stream or via ?puzzles. See the [suspended platform](raised-plate.png) and [paired plates](paired-plates.png). Test whether players understand pushing, recognize the linked symbols and discover the crouch interaction. The gate designs remain provisional. Review before adding further threats or story beats.
+Playable after the stream or via ?puzzles. See the [suspended platform](raised-plate.png) and [paired plates](paired-plates.png). Test whether players understand pushing, recognize the linked symbols and discover the crouch interaction. The gate designs remain provisional. Creative lead acceptance passed 2026-12-17, including crouch-grip pulling and recovery of the stone from the gate; uncoached first-time player testing remains open. Review before adding further threats or story beats.
 
 ## Milestone 04 · Parasites and infected creatures
 
-Playable after the two puzzles or via ?encounters. Review the [creature studies](CREATURE_DESIGN.md), timing and companion behavior before approving subsequent narrative work. The kidnapping is outside this milestone.
+Playable after the two puzzles or via ?encounters. Review the [creature studies](CREATURE_DESIGN.md), timing and companion behavior before approving subsequent narrative work. The kidnapping is outside this milestone. Creative lead acceptance passed 2026-12-17 for the ground parasite warning/lunge, the crouching bat passage, both retry checkpoints, companion behavior and audio; uncoached first-time player testing remains open.

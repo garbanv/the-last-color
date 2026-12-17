@@ -17,7 +17,7 @@ The first production target is a polished **15–20 minute playable demo**. Its 
 
 Press R to restart. In the default route the dog follows automatically. Jump onto the log or hold crouch to pass beneath it. The route ends at a world boundary and can be traversed in either direction.
 
-Append ?hazards to the URL for the original test course with two contact hazards. The companion route now includes two puzzles. Its end remains a prototype boundary. These controls and encounters are provisional.
+Append ?hazards to the URL for the original test course with two contact hazards. The companion route now includes three puzzles and the infected forest. Its end remains a prototype boundary. Append ?puzzles, ?encounters or ?clearing to start at that section with earlier puzzles restored. These controls and encounters are provisional.
 
 ## Proposed prototype question
 
@@ -50,3 +50,11 @@ The gates stay open until restart. A brief glow rises when both friends enter th
 ## Milestone 04 · Infected forest
 
 Two avoidance encounters follow the paired plates. Use ?encounters to start with the gates open. The existing jump and crouch controls suffice. The dog follows without a separate damage or rescue mechanic. Contact restarts the pair near the relevant encounter with both gates open. R resets the route to the selected starting mode. Checkpoints last only for this play session.
+
+## Milestone 05 · The Counterweight Clearing
+
+One cooperative puzzle follows the infected forest. Use ?clearing to start beside it with the earlier gates open. The carved stones and symbols remain prototype mechanisms with no assigned story meaning. The exit gate stays open until restart.
+
+### Playtest solution
+
+Push the marked stone onto the diamond-carved weight plate. If it rolls past, hold S or Down beside it and walk back to drag it into place. Stop on the crouching figure’s plate and hold S or Down so the dog runs to the paw mark and bows. Hold until the exit gate rises and the stone sinks away. A brief glow rises when both friends pass through. Releasing early permits another attempt, and R restores the selected starting point and resets the whole route.

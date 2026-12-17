@@ -7,6 +7,7 @@ const nest = 4180
 const roost = 4960
 export const trail = 3780
 export const clearing = 4550
+export const forestEdge = 5520
 
 function batFrames(scene: Phaser.Scene) {
   for (let i = 0; i < 16; i++) {
@@ -140,6 +141,14 @@ export class Encounters {
           c.fillRect(x, 465 + r.between(-5, 9), 2, 2)
         }
       }
+      // Fade the blight out where the infected forest gives way to the clearing.
+      const fade = c.createLinearGradient(1480, 0, 1820, 0)
+      fade.addColorStop(0, "#00000000")
+      fade.addColorStop(1, "#000000ff")
+      c.globalCompositeOperation = "destination-out"
+      c.fillStyle = fade
+      c.fillRect(1480, 0, 340, 540)
+      c.globalCompositeOperation = "source-over"
     })
     scene.add.image(3700, 0, "blight").setOrigin(0).setDepth(-1.5)
   }
@@ -183,7 +192,7 @@ export class Encounters {
     const body = boy.body as Phaser.Physics.Arcade.Body
     if (dx < 46 && body.top < y + 67 && body.bottom > y - 65)
       this.fail(clearing)
-    if (boy.x < trail - 40) return
+    if (boy.x < trail - 40 || boy.x > forestEdge) return
     const gap = this.crawler.x - dog.x
     const dir = Math.sign(boy.x - dog.x)
     const danger = Math.abs(gap) < 270 || Math.abs(boy.x - this.crawler.x) < 270

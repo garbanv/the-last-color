@@ -12,7 +12,7 @@ const shelf = 2610,
   paw = 3300
 const floor = 480
 
-function stone(c: Brush, w: number, h: number) {
+export function stone(c: Brush, w: number, h: number) {
   c.fillStyle = "#192726"
   c.fill(
     new Path2D(
@@ -35,7 +35,7 @@ function stone(c: Brush, w: number, h: number) {
     c.fillRect(i, 2, 2, 2 + Math.sin(i * 0.22) * 2 + Math.cos(i * 3) * 2)
   }
 }
-function mark(c: Brush, x: number, y: number, kind: string) {
+export function mark(c: Brush, x: number, y: number, kind: string) {
   c.save()
   c.translate(x, y)
   c.strokeStyle = c.fillStyle = "#ebd095"
@@ -66,7 +66,23 @@ function mark(c: Brush, x: number, y: number, kind: string) {
   c.restore()
 }
 
-class Gate {
+export function plateMarker(
+  scene: Scene,
+  x: number,
+  y: number,
+  kind: string,
+) {
+  paint(scene, kind, 86, 108, (c) => {
+    c.fillStyle = "#293a34"
+    c.fill(new Path2D("M18 105 L23 23 L38 11 L58 18 L67 105 Z"))
+    mark(c, 43, 35, kind)
+    c.fillStyle = "#171f1e"
+    c.fillRect(0, 98, 86, 10)
+  })
+  scene.add.image(x, y, kind).setOrigin(0.5, 1).setDepth(-0.45)
+}
+
+export class Gate {
   private slab: Phaser.Physics.Arcade.Image
   private opened = false
   private scene: Scene
@@ -195,16 +211,8 @@ export class Puzzles {
       [shelf, 346, "diamond"],
       [invitation, floor, "bow"],
       [paw, floor, "paw"],
-    ] as const) {
-      paint(scene, kind, 86, 108, (c) => {
-        c.fillStyle = "#293a34"
-        c.fill(new Path2D("M18 105 L23 23 L38 11 L58 18 L67 105 Z"))
-        mark(c, 43, 35, kind)
-        c.fillStyle = "#171f1e"
-        c.fillRect(0, 98, 86, 10)
-      })
-      scene.add.image(x, y, kind).setOrigin(0.5, 1).setDepth(-0.45)
-    }
+    ] as const)
+      plateMarker(scene, x, y, kind)
     paint(scene, "moth", 28, 28, (c) => {
       const glow = c.createRadialGradient(14, 14, 0, 14, 14, 14)
       glow.addColorStop(0, "#fff9c9")

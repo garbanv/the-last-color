@@ -1,4 +1,5 @@
 import { Encounters, trail } from "./Encounters"
+import { Counterweight, clearingEntry, worldEnd } from "./Counterweight"
 import { Puzzles } from "./Puzzles"
 import { Understory, stump } from "./Understory"
 import { BoyMotion, createBoy, Dog } from "./Cast"
@@ -26,17 +27,20 @@ export class ForestScene extends Phaser.Scene {
   private isCrouching = false
   private crouchSpeed = 65
 
-  private readonly worldWidth = this.hazards ? 2400 : 5520
+  private readonly worldWidth = this.hazards ? 2400 : worldEnd
   private readonly initialX = this.hazards
     ? 100
     : new URLSearchParams(location.search).has("encounters")
       ? trail
       : new URLSearchParams(location.search).has("puzzles")
         ? 2000
-        : 175
+        : new URLSearchParams(location.search).has("clearing")
+          ? clearingEntry
+          : 175
   private startX = this.initialX
   private encounters?: Encounters
   private puzzles?: Puzzles
+  private clearing?: Counterweight
 
   constructor() {
     super("ForestScene")
@@ -67,6 +71,12 @@ export class ForestScene extends Phaser.Scene {
         this.player,
         this.life.sound,
         (x) => this.handlePlayerDeath(x),
+      )
+      this.clearing = new Counterweight(
+        this,
+        this.player,
+        this.dog,
+        this.life.sound,
       )
     }
     this.input.keyboard?.once("keydown-R", this.restartRoute, this)
@@ -388,5 +398,12 @@ export class ForestScene extends Phaser.Scene {
     this.bacteria?.update(this.player, this.isCrouching)
     this.parasite?.update(this.player, delta)
     if (this.dog) this.encounters?.update(_time, delta, this.player, this.dog)
+    if (this.dog)
+      this.clearing?.update(
+        delta,
+        left ? -1 : right ? 1 : 0,
+        grounded,
+        this.isCrouching,
+      )
   }
 }

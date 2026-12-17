@@ -47,3 +47,7 @@ Playable after the stream or via ?puzzles. See the [suspended platform](raised-p
 ## Milestone 04 · Parasites and infected creatures
 
 Playable after the two puzzles or via ?encounters. Review the [creature studies](CREATURE_DESIGN.md), timing and companion behavior before approving subsequent narrative work. The kidnapping is outside this milestone. Creative lead acceptance passed 2026-12-17 for the ground parasite warning/lunge, the crouching bat passage, both retry checkpoints, companion behavior and audio; uncoached first-time player testing remains open.
+
+## Milestone 05 · The Counterweight Clearing
+
+Playable after the infected forest or via ?clearing. Approved as a story-neutral cooperative puzzle combining the pushable stone with the dog’s paw-plate behavior: push or pull the marked stone onto the carved weight plate, then crouch on the crouching-figure plate so the dog takes the paw plate; both weights raise the exit gate and the stone sinks. Reuses the existing stone, gate, symbols, lighting, camera and companion systems with no new controls, enemies or narrative claims. See the [verification notes](TECHNICAL_DESIGN.md). Uncoached first-time player testing and target-hardware/audio checks remain open.

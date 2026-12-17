@@ -241,6 +241,24 @@ export function createBoy(scene: Phaser.Scene) {
       2,
     )
   }
+  for (let i = 0; i < 16; i++) {
+    paint(
+      scene,
+      "boy_pull_" + i,
+      80,
+      56,
+      (c) => {
+        c.save()
+        drawBoy(c, "crouch", i / 16)
+        c.restore()
+        // Both arms reach back toward the stone the boy is dragging.
+        const tug = Math.sin((i / 16) * Math.PI * 2) * 1.1
+        limb(c, 2.8, 35, 31, 27, 35, 20, 33 + tug)
+        limb(c, 2.8, 35, 36, 26, 39, 19, 37 + tug)
+      },
+      2,
+    )
+  }
   for (let i = 0; i < 8; i++)
     paint(
       scene,

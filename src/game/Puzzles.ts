@@ -164,12 +164,10 @@ export class Puzzles {
       c.stroke(new Path2D("M75 25 l6 6 -6 6 M82 25 l6 6 -6 6"))
     })
     this.block = new Pushable(scene, 2220, 449, "slider", {
-      onMove: (actor, _moved, ms, pulling) => {
-        if (!pulling) {
-          actor.setTexture(
-            "boy_push_" + (Math.floor(this.block.image.x / 2) % 16),
-          )
-        }
+      onMove: (actor, moved, ms, pulling) => {
+        const frame = Math.floor(this.block.image.x / 2) % 16
+        actor.setTexture((pulling ? "boy_pull_" : "boy_push_") + frame)
+        if (!moved) return
         this.scrape -= ms
         if (this.scrape <= 0) {
           this.sound.slide()
@@ -177,6 +175,8 @@ export class Puzzles {
         }
       },
     })
+    // Keep the dragged stone behind the boy so his reaching arms stay visible.
+    this.block.image.setDepth(-0.2)
     scene.physics.add.collider(boy, this.block.image)
     scene.physics.add.collider(dog, this.block.image)
     paint(scene, "shelf", 150, 34, (c) => stone(c, 150, 34))

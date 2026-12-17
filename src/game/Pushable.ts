@@ -20,6 +20,8 @@ export type PushableOptions = {
 const contactDepth = 2
 /** How far the element may drift from the actor while still in contact. */
 const contactReach = 3
+/** Upper bound on the drag speed a pull may inherit from the actor's step. */
+const pullLimit = 120
 
 /**
  * An element the player can shove or drag. It has a solid static body, moves
@@ -32,6 +34,7 @@ export class Pushable {
   private readonly world: Phaser.Physics.Arcade.World
   private readonly speed: number
   private readonly onMove?: PushableOptions["onMove"]
+  private readonly lastX = new WeakMap<Actor, number>()
 
   constructor(
     scene: Phaser.Scene,
@@ -57,6 +60,8 @@ export class Pushable {
    * along, keeping the same side contact.
    */
   push(actor: Actor, direction: number, delta: number, grip = false): number {
+    const previousX = this.lastX.get(actor)
+    this.lastX.set(actor, actor.x)
     if (!direction) return 0
     const side = this.sideOf(actor)
     if (side === 0) return 0
@@ -64,13 +69,25 @@ export class Pushable {
     const pulling = direction === side
     if (pulling && !grip) return 0
 
-    const actorBody = actor.body as Phaser.Physics.Arcade.Body
-    const step = pulling
-      ? direction * Math.max(this.speed, Math.abs(actorBody.velocity.x))
-      : direction * this.speed
-    const distance = Math.abs(step) * (Math.min(delta, 34) / 1000)
-    const moved = Math.sign(step) * Math.min(distance, this.room(direction))
-    if (moved === 0) return 0
+    const step = actor.x - (previousX ?? actor.x)
+    const frame = Math.min(delta, 34) / 1000
+    const distance = pulling
+      ? // Drag at the pace the actor actually moved away so the gap holds.
+        Math.min(
+          Math.abs(step) > 8 ? 0 : Math.max(0, step * direction),
+          pullLimit * frame,
+        )
+      : this.speed * frame
+    if (distance <= 0) {
+      // Keep the grip pose steady on frames where the actor has not stepped.
+      if (pulling) this.onMove?.(actor, 0, delta, true)
+      return 0
+    }
+    const moved = direction * Math.min(distance, this.room(direction))
+    if (moved === 0) {
+      if (pulling) this.onMove?.(actor, 0, delta, true)
+      return 0
+    }
 
     this.image.x += moved
     this.image.refreshBody()

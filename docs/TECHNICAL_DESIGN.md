@@ -137,4 +137,16 @@ Headless Chromium 149 at 960 × 540 against `npm run dev`, with the same test-on
 - Regressions: the existing `?puzzles` pushable suite passed 32 of 32; the `?hazards` and `?encounters` suite passed 20 of 20 after updating its expected world width to 7,000; a full default-route run from x 175 passed 13 of 13 through the short trunk, long-log crouch, both earlier puzzles, the parasite jump, the bat crouch, the clearing stone push, co-weight latch and final arrival with no console errors or warnings.
 - `npx tsc --noEmit` and `npm run build` passed; Vite reported only the existing large-chunk warning (1,412.37 kB minified, 374.09 kB gzip). Browser check screenshots verified the plates, stone, weight-plate glow, opened gate and clearing backdrop.
 
-Not repeated: WebGL rendering/performance and audio mix on target hardware, and an uncoached first-time player playtest. The full default-route verification was scripted in headless Chromium Canvas rather than played by hand.
+Not repeated in the Canvas pass: no uncoached first-time player playtest. The full default-route verification was scripted rather than played by hand.
+
+### Target-hardware WebGL and audio check · 2026-12-17
+
+Re-ran the full default route and the clearing in installed Google Chrome 159.0.8154.59 at 960 × 540 on macOS 26.6.2 (Apple M1, arm64) against `npm run dev`. The test-only request rewrite exposed the game instance but kept production `Phaser.AUTO`; Chrome selected Phaser 4.2.1 `WebGLRenderer` (type 2) on `ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)`. Playwright and the audio meter lived in the temporary folder outside the repository; no dependency changed.
+
+- Full default route in WebGL: 14 of 14 checks passed from x 175 through the short trunk, long-log crouch, both earlier puzzles, parasite jump, bat crouch, clearing stone push, co-weight latch and arrival beyond the exit gate. No console errors or warnings.
+- `?clearing` in WebGL: 13 of 13 checks passed. The idle clearing ran at 60.0 fps over 181 frames (p50 16.7 ms, p95 16.7 ms, max 16.8 ms); pushing the stone to the plate ran at 60.0 fps. Pushing, bow-plate call, co-weight latch, gate opening, stone sink, final glow and arrival matched the Canvas checks. Texture count stayed at 603 across four R restarts, with the boy back at x 5,700, the stone at x 6,090, the gate closed and cleared state reset. M muted the bus, restart stayed muted and silent, and unmuting restored the ambient bed. No console errors or warnings with the autoplay override used by the scripted suites.
+- Audio unlock without the override: the AudioContext began `suspended` and resumed to `running` after clicking the canvas, with no errors. Chrome logged the two expected pre-gesture autoplay warnings.
+- Objective audio levels through a test-only AudioWorklet tap on the Soundscape bus: ambient peak 0.031 / RMS 0.0072; push phase peak 0.041 / RMS 0.0078; solve and gate opening peak 0.054 / RMS 0.0084; muted peak 0.00001; unmuted ambient peak 0.026 after restart. Zero samples clipped. Bus peaks were roughly −31 to −25 dBFS, leaving large headroom; subjective balance and perceived loudness still need listening judgment.
+- A WebGL screenshot confirmed the cleared gate, glowing weight plate, both characters beyond the gate and the completion glow. `npm run build` remained passing with only the existing large-chunk warning.
+
+Still open: human listening of the audio mix and an uncoached first-time player playtest.

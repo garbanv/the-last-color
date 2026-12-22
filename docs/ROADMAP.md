@@ -50,4 +50,11 @@ Playable after the two puzzles or via ?encounters. Review the [creature studies]
 
 ## Milestone 05 · The Counterweight Clearing
 
-Playable after the infected forest or via ?clearing. Approved as a story-neutral cooperative puzzle combining the pushable stone with the dog’s paw-plate behavior: push or pull the marked stone onto the carved weight plate, then crouch on the crouching-figure plate so the dog takes the paw plate; both weights raise the exit gate and the stone sinks. Reuses the existing stone, gate, symbols, lighting, camera and companion systems with no new controls, enemies or narrative claims. See the [verification notes](TECHNICAL_DESIGN.md). Hardware WebGL, performance and objective audio levels passed on 2026-12-17 on the available Apple M1 Chrome target; uncoached first-time player testing, human listening of the audio mix and broader hardware coverage remain open.
+Playable after the infected forest or via ?clearing. Approved as a story-neutral cooperative puzzle combining the pushable stone with the dog’s paw-plate behavior: push or pull the marked stone onto the carved weight plate, then crouch on the crouching-figure plate so the dog takes the paw plate; both weights raise the exit gate and the stone sinks. Reuses the existing stone, gate, symbols, lighting, camera and companion systems with no new controls, enemies or narrative claims. See the [verification notes](TECHNICAL_DESIGN.md). Hardware WebGL, performance and objective audio levels passed on 2026-12-17 on the available Apple M1 Chrome target; uncoached first-time player testing, human listening of the audio mix and broader hardware coverage remain open. Use the [playtest observation sheet](PLAYTEST_M05.md) to record those open human checks.
+
+## Working documents (unapproved)
+
+Nothing in this section is approved canon or scope.
+
+- [Milestone 05 playtest · observation sheet](PLAYTEST_M05.md)
+- [Milestone 06 scope proposal · "The Capture" (draft)](MILESTONE_06_PROPOSAL.md) — requires creative-lead decisions before implementation.
